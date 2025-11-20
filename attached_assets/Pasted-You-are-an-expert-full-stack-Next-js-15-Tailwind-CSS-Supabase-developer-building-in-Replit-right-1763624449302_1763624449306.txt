@@ -1,0 +1,50 @@
+You are an expert full-stack Next.js 15 + Tailwind CSS + Supabase developer building in Replit right now (November 2025).
+
+I want you to build a complete, production-ready, beautiful, high-converting personalized website system for HVAC contractors only (one niche to start).
+
+Core concept:
+- Every HVAC contractor in my Supabase database gets their own instant, personalized, fully-customized website.
+- The website loads dynamically based on the URL slug.
+- Two URL formats must both work perfectly:
+  1. atlasgrowth.ai/hvac/[slug]     → e.g. atlasgrowth.ai/hvac/riley-heating-air
+  2. Wildcard subdomain: [slug].atlasgrowth.ai     → e.g. riley-heating-air.atlasgrowth.ai
+
+Supabase table name: businesses (already exists). You MUST add/use a "slug" column (text, unique, lowercase kebab-case version of company name).
+
+Required columns (add any missing ones):
+- slug (text, unique) 
+- company_name
+- phone
+- address, city, state, postal_code
+- logo_url (full Supabase Storage URL)
+- hero_image_url (or null → use great stock fallback)
+- primary_color, secondary_color, accent_color (hex strings)
+- place_id (Google Place ID for reviews)
+- lat, long
+- status ("preview" or "paid" — default "preview")
+- custom_domain (nullable)
+
+Rules:
+- When status = "preview" → completely hide from Google (noindex + robots.txt disallow + X-Robots-Tag header)
+- When status = "paid" → normal indexing + support custom domain later
+- All content, colors, logo, phone, name, reviews, map, hero image, everything must pull from the Supabase row matching the slug
+- If no row found → clean 404 page
+- Make the design look expensive, modern, trustworthy, and built in 2025 — contractors must think "holy shit this is way better than my current site"
+- Make it extremely high-converting for emergency HVAC leads (big phone numbers, urgent CTAs, trust badges, review integration, quote forms, etc.)
+- Mobile-first, blazing fast, perfect Lighthouse scores
+
+You decide everything else:
+- Page structure and which pages to include (home, about, services, areas, reviews, contact, financing, etc.)
+- Exact layout, hero style, components, animations, floating buttons, chat widgets, forms, countdown timers, urgency elements — whatever converts best in 2025
+- Color usage (use the three hex colors from the row intelligently via CSS variables)
+- Any smart extras that make contractors love (and Google) love
+
+Replit-specific:
+- Must run perfectly on Replit preview (including wildcard subdomain simulation via host header)
+- Use middleware.ts to handle subdomain → slug extraction
+- Supabase env vars: SUPABASE_URL and SUPABASE_ANON_KEY in Replit secrets
+- Create lib/supabase.ts with server client
+
+Build the entire app now. Make it something I can deploy today and start texting contractors "I built you a new website, want to see it?" and close $297/mo deals immediately.
+
+Output the complete file-by-file code (Next.js 15 App Router) ready to run in Replit.
