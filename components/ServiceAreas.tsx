@@ -42,17 +42,24 @@ export default function ServiceAreas({ business }: { business: Business }) {
               </div>
 
               {business.lat && business.long && (
-                <div className="aspect-video bg-gray-200 rounded-lg overflow-hidden">
-                  <iframe
-                    src={`https://www.google.com/maps/embed/v1/place?key=YOUR_API_KEY&q=${business.lat},${business.long}&zoom=12`}
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-full"
-                  ></iframe>
+                <div className="aspect-video bg-gradient-to-br from-primary to-secondary rounded-lg overflow-hidden flex items-center justify-center text-white p-8">
+                  <div className="text-center">
+                    <MapPin size={48} className="mx-auto mb-3 text-accent" />
+                    <p className="font-semibold mb-1">
+                      {business.city}, {business.state}
+                    </p>
+                    <p className="text-sm opacity-90">
+                      Coordinates: {business.lat.toFixed(4)}, {business.long.toFixed(4)}
+                    </p>
+                    <a
+                      href={`https://www.google.com/maps/search/?api=1&query=${business.lat},${business.long}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-4 bg-white text-primary px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100 transition-colors"
+                    >
+                      View on Google Maps
+                    </a>
+                  </div>
                 </div>
               )}
             </div>

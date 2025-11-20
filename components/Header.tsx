@@ -24,17 +24,26 @@ export default function Header({ business }: { business: Business }) {
             )}
           </div>
 
-          <nav className="hidden md:flex items-center space-x-8">
-            <Link href="#services" className="text-gray-700 hover:text-primary font-medium transition-colors">
+          <nav className="hidden lg:flex items-center space-x-5">
+            <Link href={`/hvac/${business.slug}`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
+              Home
+            </Link>
+            <Link href={`/hvac/${business.slug}/services`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
               Services
             </Link>
-            <Link href="#areas" className="text-gray-700 hover:text-primary font-medium transition-colors">
-              Service Areas
+            <Link href={`/hvac/${business.slug}/areas`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
+              Areas
             </Link>
-            <Link href="#reviews" className="text-gray-700 hover:text-primary font-medium transition-colors">
+            <Link href={`/hvac/${business.slug}/reviews`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
               Reviews
             </Link>
-            <Link href="#contact" className="text-gray-700 hover:text-primary font-medium transition-colors">
+            <Link href={`/hvac/${business.slug}/financing`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
+              Financing
+            </Link>
+            <Link href={`/hvac/${business.slug}/about`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
+              About
+            </Link>
+            <Link href={`/hvac/${business.slug}/contact`} className="text-gray-700 hover:text-primary font-medium transition-colors text-sm">
               Contact
             </Link>
           </nav>
